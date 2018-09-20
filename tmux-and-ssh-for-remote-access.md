@@ -31,3 +31,15 @@ scp conditionalstudio@<inet_addr>:<path_to_file_to_be_copied> <path_on_remote_to
 # tmux
 ## What is it for?
 `tmux` is a screen multiplexer. One critical function of tmux for MI_REAS `tmux` has been to keep the terminal open and the jobs running even after exiting out of remote access `ssh`.
+`tmux` is session based. A session is one instance of bash.
+### To create a new session:
+```
+tmux new -s <name_of_new_session>
+```
+### To terminate a session:
+```
+tmux kill-session -t <name_of_session>
+```
+You can also type `exit` from within a session to terminate.
+### To detach a session:
+To 'detach' means to leave the tmux sessions for the regular terminal. Type 
