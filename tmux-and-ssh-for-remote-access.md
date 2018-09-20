@@ -9,8 +9,25 @@ It should be listed as 'inet addr' under the wifi connection.
 ```
 ssh -X conditionalstudio@<inet_addr>
 ```
+Password will be required.  
 -X option enables commands such as `imgcat` which can be used to display images on the remote terminal. `imgcat` needs to be installed on the remote machine however. To use `imgcat`, download and install [iTerm2](https://www.iterm2.com/) on MacOS. Then, iTerm2 -> Install Shell Integration.
+To terminate the connection, type:
+```
+exit
+```
 
+# scp
+## What is it for?
+`scp` is a file copying protocol that is based on `ssh`.
+## Transferring files
+### To copy a file from remote machine to conditionalstudio:
+```
+scp <path_to_file_to_be_copied> conditionalstudio@<inet_addr>:<path_to_be_copied_to>
+```
+### To copy a file from conditionalstudio to a remote machine:
+```
+scp conditionalstudio@<inet_addr>:<path_to_file_to_be_copied> <path_on_remote_to_be_copied_to>
+```
 # tmux
 ## What is it for?
 `tmux` is a screen multiplexer. One critical function of tmux for MI_REAS `tmux` has been to keep the terminal open and the jobs running even after exiting out of remote access `ssh`.
