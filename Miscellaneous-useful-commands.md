@@ -43,7 +43,7 @@ def load_images_from_folder(folder):
 load_images_from_folder(sys.argv[1])
 ```
 ## Bash scripts
-### Run multiple processing sketches one after another
+### Run multiple processing sketches one after another automatically
 ```bash
 #! /bin/bash
 
