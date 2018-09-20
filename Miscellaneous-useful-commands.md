@@ -5,8 +5,9 @@
 In the directory where image files are saved,
 ```
 ffmpeg -r 24 -i ContinuousInterp_20180904-201110_%05d.png -crf 0 ContinuousInterp_20180904-201110-mode3.mp4
-ContinuousInterp_20180904-201110-mode3.mp4 is the name of the to-be-outputted mp4 file.
 ```
+ContinuousInterp_20180904-201110-mode3.mp4 is the name of the to-be-outputted mp4 file.
+
 #### The command does:
 Generates a mp4 file from images ContinuousInterp_20180904-201110_%05d.png (%05d selects all from 00000->00001->00002... until sequence ends). mp4 will be 24 fps with no compression.
 #### -r :
@@ -27,7 +28,12 @@ To resize the origial film frames from 720p, 480p to a smaller size that will fi
 mogrify -path ./path/to/output/dir --resize 351x256 -quality 100 -format jpg *.jpg
 ```
 ## Python image channel fix
-Sometimes pix2pix complains that the input images do not have the correct number of channels. The script below is useful in converting the images into 3 channels.
+Sometimes pix2pix complains that the input images do not have the correct number of channels.  
+For e.g.:
+```
+tensorflow.python.framework.errors_impl.InvalidArgumentError: assertion failed: [image does not have 3 channels] [Condition x == y did not hold element-wise:] [x (load_images/strided_slice:0) = ] [4] [y (load_images/assert_equal/y:0) = ] [3]
+```
+The script below is useful in converting the images into 3 channels.
 ### To run:
 ```
 python to3chanImage.py <path_to_dir>
