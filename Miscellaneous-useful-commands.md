@@ -12,6 +12,10 @@ Sometimes pix2pix complains that the input images do not have the correct number
 ```
 python to3chanImage.py <path_to_dir>
 ```
+### Installing dependencies:
+```
+pip install scikit-image
+```
 ### to3chanImage.py: 
 ```python
 import sys
@@ -60,6 +64,10 @@ done
 echo "All done!"
 ```
 Please be sure to replace the `appPath` in the script. It should also be made sure that the processing script exits on its own.
+### Dependencies:
+On MacOS: Processing -> Tools -> Install "processing-java"  
+On Ubuntu, processing-java is included in tar file. To mactch, the `processing-java --sketch=${appPath} --run` should be changed to reflect the location of processing-java file. Make sure to avoid using `~` and write the full path. For e.g. on Alienware it would be `/home/conditionalstudio/processing-3.3.7/processing-java --sketch=${appPath} --run`.
+
 
 ## Bash commands
 When working with a huge number of images, usual commands like `ls` takes a loooong time to return or outright refuse to run. Here are some handy commands that work and take considerably less amount of time.
