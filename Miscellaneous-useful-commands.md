@@ -1,9 +1,62 @@
 ## FFMPEG
-## Python image channels
+## Imagemagick
+### Concatenating images
+Pix2pix require images in A|B format. While there is [pix2pix-pre-processing-atom](https://github.com/uclaconditional/pix2pix-pre-processing-atom), it can also be done separately if you don't wish to convert it to 20x20 grids.
+```
+convert <path_to_imageA> <path_to_imageB> +append -quality 100 <path_and_name_of_output>
+```
+
+## Python image channel fix
+Sometimes pix2pix complains that the input images do not have the correct number of channels. The script below is useful in converting the images into 3 channels.
+### To run:
+```
+python to3chanImage.py <path_to_dir>
+```
+### to3chanImage.py: 
+```python
+import sys
+from skimage import io
+import numpy as np
+import os
+
+# This script converts 4 channel or 1 channel image to 3 channel images.
+
+def load_images_from_folder(folder):
+    for filename in os.listdir(folder):
+        print(filename)
+        f2 = os.path.join(folder,filename)
+        img = io.imread(f2)
+        if len(img.shape) == 3:
+                # If image 4 channel
+                img2 = img[:,:,:3]
+        else:
+                # If img 1 channel grayscale
+                img = np.expand_dims(img, 2)
+                print(str(img.shape))
+                img2 = np.concatenate((img, img, img), axis=2)
+                print(str(img2.shape))
+
+        io.imsave(f2, img2)
+        # io.imsave(os.path.join(folder, 'alt-' + filename), img2)
+
+#load_images_from_folder('./Pix2pix-frames-480p-frames10')
+load_images_from_folder(sys.argv[1])
+```
 ## Concat bash
 ## Bash
-### To view how many files are in a folder:
+When working with a huge number of images, usual commands like `ls` takes a loooong time to return or outright refuse to run. Here are some handy commands that work and take considerably less amount of time.
+### To get the number of files that are in a folder:
 ```
-ls -la | wc -l
+ls -f | wc -l
 ```
-The number of files is the number printed - 3. For e.g. if output is 2463, the number of files in the directory is 2460.
+The number of files is the number printed - 3. For e.g. if output is 2463, the number of files in the directory is 2460. Depending on the number of images, it can be quite slow to run.
+### To get the info on the first few files:
+```
+ls -la | head -<number_of_lines>
+```
+This command is useful for getting the naming convention of the image files in a directory. For e.g. with Persona it will list "Persona-01-00000.jpg Persona-01-00001.jpg Persona-01-00002.jpg ..."
+### To get the info on the last few files:
+```
+ls -la | tail -<number_of_lines>
+```
+Combined with `ls -la | wc -l` this command is useful for checking for missing images.
