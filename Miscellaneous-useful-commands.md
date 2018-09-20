@@ -42,14 +42,32 @@ def load_images_from_folder(folder):
 #load_images_from_folder('./Pix2pix-frames-480p-frames10')
 load_images_from_folder(sys.argv[1])
 ```
-## Concat bash
-## Bash
+## Bash scripts
+### Run multiple processing sketches one after another
+```bash
+#! /bin/bash
+
+appPath="<path_to_pde>"
+
+echo "Start:"
+for i in `seq 1 50`; do
+        # ${appPath}
+        processing-java --sketch=${appPath} --run
+
+        echo "Run num ${i} done."
+done
+
+echo "All done!"
+```
+Please be sure to replace the `appPath` in the script. It should also be made sure that the processing script exits on its own.
+
+## Bash commands
 When working with a huge number of images, usual commands like `ls` takes a loooong time to return or outright refuse to run. Here are some handy commands that work and take considerably less amount of time.
 ### To get the number of files that are in a folder:
 ```
 ls -f | wc -l
 ```
-The number of files is the number printed - 3. For e.g. if output is 2463, the number of files in the directory is 2460. Depending on the number of images, it can be quite slow to run.
+The number of files is the number printed - 3. For e.g. if output is 2463, the number of files in the directory is 2460. Depending on the number of images, it can be quite slow to run. -f option makes `ls` not sort the files.
 ### To get the info on the first few files:
 ```
 ls -la | head -<number_of_lines>
