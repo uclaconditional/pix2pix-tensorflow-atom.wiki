@@ -37,9 +37,20 @@ scp conditionalstudio@<inet_addr>:<path_to_file_to_be_copied> <path_on_remote_to
 tmux new -s <name_of_new_session>
 ```
 ### To terminate a session:
+From outside of tmux, type:
 ```
 tmux kill-session -t <name_of_session>
 ```
 You can also type `exit` from within a session to terminate.
-### To detach a session:
-To 'detach' means to leave the tmux sessions for the regular terminal. Type 
+### Attach session:
+```
+tmux a
+```
+After detaching (`Ctrl-B D`) the session, attach to go back to running sessions.
+### Hotkeys:
+Theses hotkeys work when you are within `tmux`.
+`Ctrl-B D` Detach session (Return to non-tmux terminal without terminating session.)
+`Ctrl-B S` List all running sessions. (Then arrow keys -> ENTER or type the alphanumeric name for session.)
+`Ctrl-B $` Change name of session.
+`Ctrl-B [` Scroll mode. (Press `q` to quit.)
+For `Ctrl-B D` for e.g., press `Ctrl` and `b` key together, let go, then type 'd'.
