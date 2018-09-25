@@ -54,4 +54,4 @@ These hotkeys work when you are within `tmux`.
 `Ctrl-B $` Change name of session.  
 `Ctrl-B [` Scroll mode. (Press `q` to quit.)  
  
-For `Ctrl-B D` for e.g., press `Ctrl` and `b` key together, let go, then type 'd'.  
+For `Ctrl-B D` for e.g., press `Ctrl` and `b` key together, let go, then type `d`.  
