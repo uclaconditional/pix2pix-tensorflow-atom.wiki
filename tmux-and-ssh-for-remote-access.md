@@ -1,6 +1,6 @@
 # ssh
 ## What is it for?
-`ssh` is used to access Alienware and Zotac remotely. Currently there is an external IP address assigned by eduroam for each of the machines. To find out the IP address of the machine, use command:
+`ssh` is used to access Alienware and Zotac remotely. Currently there is an external IP address assigned by eduroam for each of the machines. To find out the IP address of the machine, on Alienware/Zotac use command:
 ```
 ifconfig
 ```
@@ -30,7 +30,7 @@ scp conditionalstudio@<inet_addr>:<path_to_file_to_be_copied> <path_on_remote_to
 ```
 # tmux
 ## What is it for?
-`tmux` is a screen multiplexer. One critical function of tmux for MI_REAS `tmux` has been to keep the terminal open and the jobs running even after exiting out of remote access `ssh`.
+`tmux` is a screen multiplexer. One critical function of tmux for MI_REAS has been to keep the terminal open and the jobs running even after exiting out of remote access `ssh`.
 `tmux` is session based. A session is one instance of bash.
 ### To create a new session:
 ```
@@ -48,9 +48,10 @@ tmux a
 ```
 After detaching (`Ctrl-B D`) the session, attach to go back to running sessions.
 ### Hotkeys:
-Theses hotkeys work when you are within `tmux`.
-`Ctrl-B D` Detach session (Return to non-tmux terminal without terminating session.)
-`Ctrl-B S` List all running sessions. (Then arrow keys -> ENTER or type the alphanumeric name for session.)
-`Ctrl-B $` Change name of session.
-`Ctrl-B [` Scroll mode. (Press `q` to quit.)
-For `Ctrl-B D` for e.g., press `Ctrl` and `b` key together, let go, then type 'd'.
+These hotkeys work when you are within `tmux`.  
+`Ctrl-B D` Detach session (Return to non-tmux terminal without terminating session.)   
+`Ctrl-B S` List all running sessions. (Then arrow keys -> ENTER or type the alphanumeric name for session.)   
+`Ctrl-B $` Change name of session.  
+`Ctrl-B [` Scroll mode. (Press `q` to quit.)  
+ 
+For `Ctrl-B D` for e.g., press `Ctrl` and `b` key together, let go, then type 'd'.  
