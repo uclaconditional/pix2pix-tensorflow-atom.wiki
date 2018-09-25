@@ -33,7 +33,7 @@ For e.g.:
 ```
 tensorflow.python.framework.errors_impl.InvalidArgumentError: assertion failed: [image does not have 3 channels] [Condition x == y did not hold element-wise:] [x (load_images/strided_slice:0) = ] [4] [y (load_images/assert_equal/y:0) = ] [3]
 ```
-The script below is useful in converting the images into 3 channels.
+The script below is useful in converting 1 channel or 4 channel images (detects automatically) into 3 channels.
 ### To run:
 ```
 python to3chanImage.py <path_to_dir>
@@ -92,7 +92,7 @@ echo "All done!"
 Please be sure to replace the `appPath` in the script. It should also be made sure that the processing script exits on its own.
 ### Dependencies:
 On MacOS: Processing -> Tools -> Install "processing-java"  
-On Ubuntu, processing-java is included in tar file. To mactch, the `processing-java --sketch=${appPath} --run` should be changed to reflect the location of processing-java file. Make sure to avoid using `~` and write the full path. For e.g. on Alienware it would be `/home/conditionalstudio/processing-3.3.7/processing-java --sketch=${appPath} --run`.
+On Ubuntu, processing-java is included in tar file. To match, the `processing-java --sketch=${appPath} --run` should be changed to reflect the location of processing-java file. Make sure to avoid using `~` and write the full path. For e.g. on Alienware it would be `/home/conditionalstudio/processing-3.3.7/processing-java --sketch=${appPath} --run`.
 
 
 ## Bash commands
@@ -112,3 +112,17 @@ This command is useful for getting the naming convention of the image files in a
 ls -la | tail -<number_of_lines>
 ```
 Combined with `ls -la | wc -l` this command is useful for checking for missing images.
+
+## Monitoring CPU, GPU Usage
+### CPU
+When running CPU intensive tasks it is safer to monitor the CPU usage to avoid overloading the computer for a prolonged amount of time. `mpstat` is a great lightweight tool for linux.
+```
+mpstat -P ALL 2 5
+```
+Command above prints the CPU usage 5 times with 2 second intervals. Checking the usage 5 times can be useful for understanding average and peak CPU usage.
+### GPU
+To read GPU memory usage and other information,
+```
+nvidia-smi
+```
+
