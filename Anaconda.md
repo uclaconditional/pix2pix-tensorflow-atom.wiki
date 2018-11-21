@@ -17,7 +17,7 @@ source deactivate
 ### To see a list of environments:
 
 ```
-Conda env list
+conda env list
 ```
 
 For progressiveGAN use ```source activate progressive_gan2```.
