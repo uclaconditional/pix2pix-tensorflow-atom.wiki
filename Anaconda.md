@@ -25,7 +25,7 @@ For DCGAN and others call ```source deactivate``` twice to entirely exit out of 
 
 More commands can be found [here](https://conda.io/docs/_downloads/conda-cheatsheet.pdf).
 
-## Scope of the environment:
+## Scope of an environment:
 An activated environment only affects that specific terminal instance. There can be multiple terminals open at the same time with different environments. When an environment is activated, each line from the terminal is preceded by the environment name. For example, with ```progressive_gan2```:
 ```
 username@computer-name:/current/path/to/dir$ source activate progressive_gan2
